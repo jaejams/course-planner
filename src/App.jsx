@@ -1,22 +1,30 @@
 import { useState } from 'react';
 import Column from './components/Column';
+import axios from 'axios';
 import './App.css';
 
 function App() {
 
+    const [courses, setCourses] = useState([]);
+
     // fetch Brian's courses data
+    const term = "2026-spring";
+    const subject = 'CMPT';
+    const URL = `https://api.sfucourses.com/v1/rest/sections?term=${term}&dept=${subject}`;
+
     const fetchCourses = axios.get(URL).then((response) => {
+        // console.log(response.data);
         setCourses(response.data);
     });
-
-    // store courses data in state
-    const [courses, setCourses] = useState([]);
+    
 
     // map an extra string field "category" to each course
     const updatedCourses = courses.map(course => ({
         ...course,
         category: "AVAILABLE", // default category
     }))
+
+    console.log(updatedCourses);
 
     // callback function to pass to Column component
     // const changeCourseCategory = (courseCode, newCategory) => { 
